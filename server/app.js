@@ -28,6 +28,6 @@ const contrasenasRoutes = require('./routes/contraseñas');
 app.use('/api/usuarios', usuariosRoutes);
 app.use('/api/contrasenas', contrasenasRoutes);
 
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`Servidor KeyVault corriendo en http://localhost:${PORT}`);
 });
