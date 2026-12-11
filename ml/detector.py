@@ -1,20 +1,8 @@
-# KeyVault - Detector de anomalías en intentos de login
-# Prueba de concepto con Machine Learning (Isolation Forest)
 
 import pandas as pd
 from sklearn.ensemble import IsolationForest
 from sklearn.preprocessing import StandardScaler
-import mysql.connector
 from datetime import datetime
-
-# Conexión a MySQL
-def conectar_db():
-    return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="12345678",
-        database="gestor_contrasenas"
-    )
 
 # Generar datos de prueba de intentos de login
 def generar_datos_prueba():
