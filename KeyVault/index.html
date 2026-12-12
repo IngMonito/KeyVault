@@ -23,8 +23,9 @@
   <div><i>🎲</i><h3>Generador de claves</h3><p>Crea contraseñas largas y aleatorias con un solo clic.</p></div>
   <div><i>🤖</i><h3>Protección inteligente</h3><p>Un módulo de Machine Learning detecta inicios de sesión sospechosos.</p></div>
 </section>
+<script src="config.js"></script>
 <script>
-const API='http://localhost:3000/api/usuarios';let reg=false;
+const API=BASE+'/api/usuarios'
 if(localStorage.getItem('token'))location.href='dashboard.html';
 function modo(m){reg=m==='reg';tReg.className=reg?'on':'';tLogin.className=reg?'':'on';
   g2.style.display=reg?'block':'none';enviar.textContent=reg?'Crear cuenta':'Iniciar sesión';msg.textContent=''}

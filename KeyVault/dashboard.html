@@ -23,8 +23,9 @@
   <div class="row" style="margin-top:14px"><button class="btn btn-l" onclick="cerrar()">Cancelar</button><button class="btn btn-g" onclick="guardar()">Guardar</button></div>
 </div></div>
 <div class="toast" id="toast"></div>
+<script src="config.js"></script>
 <script>
-const API='http://localhost:3000/api/contrasenas',token=localStorage.getItem('token');
+const API=BASE+'/api/contrasenas',token=localStorage.getItem('token');
 let datos=[],editando=null;
 if(!token)location.href='index.html';
 const H={'Content-Type':'application/json',Authorization:'Bearer '+token};
