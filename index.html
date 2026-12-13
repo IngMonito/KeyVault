@@ -1,188 +1,46 @@
 <!DOCTYPE html>
-<html lang="es">
-
-<head>
-  <title>KeyVault</title>
-  <style>
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
-
-    body {
-      background-color: #1a237e;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-    }
-
-    .contenedor {
-      background-color: white;
-      padding: 40px;
-      border-radius: 12px;
-      width: 400px;
-      text-align: center;
-    }
-
-    h1 {
-      color: #1a237e;
-      font-size: 28px;
-      margin-bottom: 5px;
-    }
-
-    p {
-      color: gray;
-      margin-bottom: 25px;
-    }
-
-    label {
-      display: block;
-      text-align: left;
-      font-weight: bold;
-      color: #1a237e;
-      margin-bottom: 5px;
-      margin-top: 15px;
-    }
-
-    input {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      font-size: 14px;
-    }
-
-    input:focus {
-      border-color: #1a237e;
-      outline: none;
-    }
-
-    span.error {
-      color: red;
-      font-size: 12px;
-      display: block;
-      text-align: left;
-      margin-top: 3px;
-    }
-
-    button {
-      margin-top: 25px;
-      width: 100%;
-      padding: 12px;
-      background-color: #1a237e;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    button:hover {
-      background-color: #283593;
-    }
-
-    #mensaje-error {
-      color: red;
-      font-size: 13px;
-      margin-top: 15px;
-      display: none;
-    }
-
-  </style>
-</head>
-
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KeyVault - Tus contraseñas, bajo control</title><link rel="stylesheet" href="estilos.css"></head>
 <body>
-
-  <div class="contenedor">
-
-    <h1>🔐 KeyVault</h1>
-    <p>Gestor de Contraseñas</p>
-
-    <label>Correo electrónico</label>
-    <input type="email" id="correo" placeholder="ejemplo@correo.com">
-    <span class="error" id="error-correo"></span>
-
-    <label>Contraseña maestra</label>
-    <input type="password" id="contrasena" placeholder="Tu contraseña">
-    <span class="error" id="error-contrasena"></span>
-
-    <button onclick="iniciarSesion()">Iniciar sesión</button>
-
-    <p id="mensaje-error"></p>
-
+<section class="hero">
+  <div class="hero-t">
+    <div class="logo">🔐 KeyVault</div>
+    <h1>Tus contraseñas, <span>bajo control</span></h1>
+    <p>Guarda, organiza y protege todas tus claves en un solo lugar. Solo recuerdas una: tu contraseña maestra.</p>
+    <div class="chips"><b>🔒 Cifrado AES-256</b><b>🛡️ Acceso con token</b><b>📱 Web y Android</b></div>
   </div>
-
-  <script>
-
-    // Verificar si ya hay sesión activa
-    if (localStorage.getItem('token')) {
-      window.location.href = 'dashboard.html';
-    }
-
-    async function iniciarSesion() {
-
-      // Limpiar errores
-      document.getElementById('error-correo').textContent = '';
-      document.getElementById('error-contrasena').textContent = '';
-      document.getElementById('mensaje-error').style.display = 'none';
-
-      const correo = document.getElementById('correo').value.trim();
-      const contrasena = document.getElementById('contrasena').value.trim();
-
-      // Validaciones locales
-      let hayErrores = false;
-
-      if (correo === '') {
-        document.getElementById('error-correo').textContent = 'El correo es obligatorio';
-        hayErrores = true;
-      } else if (!correo.includes('@')) {
-        document.getElementById('error-correo').textContent = 'El correo no es válido';
-        hayErrores = true;
-      }
-
-      if (contrasena === '') {
-        document.getElementById('error-contrasena').textContent = 'La contraseña es obligatoria';
-        hayErrores = true;
-      } else if (contrasena.length < 6) {
-        document.getElementById('error-contrasena').textContent = 'Mínimo 6 caracteres';
-        hayErrores = true;
-      }
-
-      if (hayErrores) return;
-
-      // Llamada a la API
-      try {
-        const respuesta = await fetch('http://localhost:3000/api/usuarios/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ correo, contrasenaMaestra: contrasena })
-        });
-
-        const datos = await respuesta.json();
-
-        if (!respuesta.ok) {
-          const error = document.getElementById('mensaje-error');
-          error.textContent = datos.error || 'Error al iniciar sesión';
-          error.style.display = 'block';
-          return;
-        }
-
-        // Guardar token y redirigir
-        localStorage.setItem('token', datos.token);
-        window.location.href = 'dashboard.html';
-
-      } catch (err) {
-        const error = document.getElementById('mensaje-error');
-        error.textContent = 'No se pudo conectar con el servidor';
-        error.style.display = 'block';
-      }
-    }
-
-  </script>
-
-</body>
-</html>
+  <div class="card">
+    <div class="tabs"><button id="tLogin" class="on" onclick="modo('login')">Iniciar sesión</button><button id="tReg" onclick="modo('reg')">Crear cuenta</button></div>
+    <label>Correo electrónico</label><input type="email" id="correo" placeholder="tucorreo@ejemplo.com">
+    <label>Contraseña maestra</label><input type="password" id="clave" placeholder="Mínimo 6 caracteres">
+    <div id="g2" style="display:none"><label>Repite la contraseña</label><input type="password" id="clave2"></div>
+    <p class="err" id="msg"></p>
+    <button class="btn btn-g" id="enviar" onclick="enviar()">Iniciar sesión</button>
+  </div>
+</section>
+<section class="feat">
+  <div><i>🔐</i><h3>Cifrado de punta a punta</h3><p>Tu contraseña maestra se guarda con bcrypt y las claves de tus servicios con AES-256.</p></div>
+  <div><i>🎲</i><h3>Generador de claves</h3><p>Crea contraseñas largas y aleatorias con un solo clic.</p></div>
+  <div><i>🤖</i><h3>Protección inteligente</h3><p>Un módulo de Machine Learning detecta inicios de sesión sospechosos.</p></div>
+</section>
+<script src="config.js"></script>
+<script>
+const API=BASE+'/api/usuarios'
+if(localStorage.getItem('token'))location.href='dashboard.html';
+function modo(m){reg=m==='reg';tReg.className=reg?'on':'';tLogin.className=reg?'':'on';
+  g2.style.display=reg?'block':'none';enviar.textContent=reg?'Crear cuenta':'Iniciar sesión';msg.textContent=''}
+function aviso(t,ok){msg.textContent=t;msg.className='err'+(ok?' ok':'')}
+async function enviar(){
+  const c=correo.value.trim(),p=clave.value.trim();
+  if(!c.includes('@'))return aviso('Escribe un correo válido');
+  if(p.length<6)return aviso('La contraseña debe tener mínimo 6 caracteres');
+  if(reg&&p!==clave2.value.trim())return aviso('Las contraseñas no coinciden');
+  try{
+    const r=await fetch(API+(reg?'':'/login'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({correo:c,contrasenaMaestra:p})});
+    const d=await r.json();
+    if(!r.ok)return aviso(d.error||'Error');
+    if(reg){modo('login');return aviso('Cuenta creada. Ya puedes iniciar sesión',true)}
+    localStorage.setItem('token',d.token);location.href='dashboard.html';
+  }catch(e){aviso('No se pudo conectar con el servidor')}
+}
+</script></body></html>
